@@ -23,7 +23,7 @@ that you're comfortable creating free accounts on Render and Vercel.
 2. Connect your GitHub repo, select the `devflow` repo
 3. Set **Root Directory** to `devflow-api`
 4. Render should auto-detect Python. Confirm:
-   - **Build Command:** `pip install -r requirements.txt && python manage.py collectstatic --noinput`
+   - **Build Command:** `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput`
    - **Start Command:** `gunicorn config.wsgi --log-file -` (matches the `Procfile`)
 
 ### 1.3 Set environment variables

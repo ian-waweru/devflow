@@ -4,6 +4,8 @@ from rest_framework import generics, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
+from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .models import Notification
 from .serializers import MessageResponseSerializer, NotificationSerializer, RegisterSerializer, UserSerializer
@@ -11,7 +13,18 @@ from .serializers import MessageResponseSerializer, NotificationSerializer, Regi
 User = get_user_model()
 
 
+class AuthRateThrottle(AnonRateThrottle):
+    """Slows down password guessing and bulk sign-ups."""
+    scope = 'auth'
+    rate = '10/min'
+
+
+class LoginView(TokenObtainPairView):
+    throttle_classes = (AuthRateThrottle,)
+
+
 class RegisterView(generics.CreateAPIView):
+    throttle_classes = (AuthRateThrottle,)
     queryset = User.objects.all()
     serializer_class = RegisterSerializer
     permission_classes = (permissions.AllowAny,)
